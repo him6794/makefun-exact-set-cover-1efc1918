@@ -299,6 +299,7 @@ def solve_component(rem, rows, cols, avail):
     if lb >= ub:
         return ub
 
+    from operator import itemgetter as _ig
     def can_cover(r, av, budget):
         # Unit propagation loop.
         while r:
@@ -368,7 +369,7 @@ def solve_component(rem, rows, cols, avail):
                 return False
 
             # Disjoint-element packing lower bound (sorted by ascending degree).
-            deg_cols.sort(key=lambda x: x[0])
+            deg_cols.sort(key=_ig(0))
             used = 0
             pack = 0
             for _, c in deg_cols:
