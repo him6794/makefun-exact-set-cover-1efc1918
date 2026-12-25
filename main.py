@@ -299,6 +299,7 @@ def solve_component(rem, rows, cols, avail):
     if lb >= ub:
         return ub
 
+    # itemgetter avoids a per-call lambda in the hot packing sort.
     from operator import itemgetter as _ig
     def can_cover(r, av, budget):
         # Unit propagation loop.
