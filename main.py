@@ -70,6 +70,8 @@ def reduce_global(rem, sets):
             for s in cur:
                 if s & b:
                     inter &= s
+                    if inter == b:
+                        break
             other = inter & ~b
             if other:
                 drop |= other
