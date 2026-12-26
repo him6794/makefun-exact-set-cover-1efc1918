@@ -1,4 +1,5 @@
 import os
+from heapq import nlargest as _nlargest
 
 
 def reduce_global(rem, sets):
@@ -404,11 +405,10 @@ def solve_component(rem, rows, cols, avail):
             av = new_av
             if not sizes:
                 return False
-            sizes.sort(reverse=True)
             if len(sizes) <= budget:
                 # We can just check if their union covers r (already checked per element).
                 return True
-            top_sum = sum(sizes[:budget])
+            top_sum = sum(_nlargest(budget, sizes))
             if top_sum < r_cnt:
                 return False
 
